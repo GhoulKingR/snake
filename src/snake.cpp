@@ -53,6 +53,17 @@ void Snake::move()
         body.pop_back();
 }
 
+const bool Snake::checkSelfCollide() const
+{
+    const Vector2 head = body[0];
+    const int len = body.size();
+    for (int i = 1; i < len; i++) {
+        if (Vector2Equals(head, body[i]))
+            return true;
+    }
+    return false;
+}
+
 void Snake::draw(const Board &board) const
 {
     // Get head texture to render based on direction

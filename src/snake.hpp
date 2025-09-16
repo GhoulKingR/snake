@@ -38,4 +38,5 @@ public:
     void move();
     void grow();
     void reset(const Vector2 initPosition);
+    const bool checkSelfCollide() const;
 };

@@ -41,7 +41,7 @@ int main(void)
             // Update Section
             snake.move();
             board.checkCollision(snake);
-            if (board.checkBorders(snake))
+            if (board.checkBorders(snake) || snake.checkSelfCollide())
                 currentPage = GAMEOVER;
             // -----------------------------------------
 
