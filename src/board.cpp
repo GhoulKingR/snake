@@ -9,14 +9,12 @@
 
 static constexpr int cellWidth = 20;  // 31
 static constexpr int cellHeight = 20; // 20
-static const Vector2 gridSize = { 31, 20 };
 
 Board::Board()
 {
     // select a random place within the grid boundaries to place the apple
     srand(time(NULL));
-    applePos.x = rand() % (int) gridSize.x;
-    applePos.y = rand() % (int) gridSize.y;
+    reset();
 }
 
 void Board::draw() const
@@ -26,13 +24,25 @@ void Board::draw() const
     DrawRectangle(18, 17, 638, 417, (Color){177, 199, 177, 255});
 
     // score section
-    DrawRectangleLinesEx((Rectangle){672, 12, 115, 52}, 3, (Color){127, 127, 127, 255});
-    DrawTexture(apple.get40(), 672, 19, WHITE);
-    DrawText(std::to_string(score).c_str(), 716, 23, 32, BLACK);
+    drawScore();
 
     // apple
     Vector2 absoluteApple = gridPosToAbsolute(applePos);
     DrawTexture(apple.get20(), absoluteApple.x, absoluteApple.y, WHITE);
+}
+
+void Board::reset()
+{
+    applePos.x = rand() % (int) gridSize.x;
+    applePos.y = rand() % (int) gridSize.y;
+    score = 0;
+}
+
+void Board::drawScore() const
+{
+    DrawRectangleLinesEx((Rectangle){672, 12, 115, 52}, 3, (Color){127, 127, 127, 255});
+    DrawTexture(apple.get40(), 672, 19, WHITE);
+    DrawText(std::to_string(score).c_str(), 716, 23, 32, BLACK);
 }
 
 // Convert grid to absolute location
@@ -72,4 +82,19 @@ void Board::checkCollision(Snake& snake)
         applePos.x = rand() % (int) gridSize.x;
         applePos.y = rand() % (int) gridSize.y;
     }
+}
+
+const bool Board::checkBorders(const Snake& snake) const
+{
+    const Vector2 headAbs = gridPosToAbsolute(snake.getHead());
+    const Vector2 zeroAbs = gridPosToAbsolute({0, 0});
+    const Vector2 maxAbs = gridPosToAbsolute(gridSize);
+
+    // conditions for game over
+    return (
+        headAbs.x < zeroAbs.x ||    // snake has gone over the left border
+        headAbs.y < zeroAbs.y ||    // snake has gone over the top border
+        headAbs.x > maxAbs.x  ||    // snake has gone over the right border
+        headAbs.y > maxAbs.y        // snake has gone over the bottom border
+    );
 }

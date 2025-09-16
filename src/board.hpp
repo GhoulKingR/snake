@@ -40,12 +40,16 @@ private:
     int score = 0;
     Apple apple;
     Vector2 applePos;
-
+    
 public:
+    const Vector2 gridSize = { 31, 20 };
+
     Board();
-    void draw() const;
+    void reset();
     void checkCollision(Snake& snake);
-    const Vector2 gridSize = {31, 20};
+    void draw() const;
+    void drawScore() const;
     const Vector2 gridPosToAbsolute(const Vector2) const;
     const Vector2 snakeInitPos() const;
+    const bool checkBorders(const Snake& snake) const;
 };

@@ -8,13 +8,19 @@ constexpr Vector2 DIR_DOWN = (Vector2){0, 1};
 constexpr Vector2 DIR_RIGHT = (Vector2){1, 0};
 constexpr Vector2 DIR_LEFT = (Vector2){-1, 0};
 
-Snake::Snake(const Vector2 initPosition, const Vector2 direction)
+Snake::Snake(const Vector2 initPosition)
 {
     loadTextures();
-    Vector2 tail = Vector2Subtract(initPosition, direction);
+    reset(initPosition);
+}
+
+void Snake::reset(const Vector2 initPosition)
+{
+    Vector2 tail = Vector2Subtract(initPosition, DIR_RIGHT);
+    body.clear();
     body.push_front(tail);
     body.push_front(initPosition);
-    this->direction = direction;
+    direction = DIR_RIGHT;
 }
 
 const Vector2& Snake::getHead() const

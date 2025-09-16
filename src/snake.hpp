@@ -29,11 +29,13 @@ private:
     std::deque<Vector2> body;
     bool expand = false;
     Vector2 direction;
+
 public:
-    Snake(const Vector2 initPosition, const Vector2 direction);
+    Snake(const Vector2 initPosition);
     ~Snake();
     void draw(const Board& board) const;
     const Vector2& getHead() const;
     void move();
     void grow();
+    void reset(const Vector2 initPosition);
 };
